@@ -1,50 +1,55 @@
-# Welcome to your Expo app 👋
+# Desafío Cálculo Mental
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil desarrollada con Expo y React Native para resolver cálculos mentales bajo presión de tiempo.
 
-## Get started
+## Funcionalidades
 
-1. Install dependencies
+- Dificultades: fácil, medio y difícil.
+- Modos: clásico, verdadero/falso, multiple choice y contra reloj.
+- Cantidad de operaciones configurable.
+- Tiempo máximo por operación según dificultad.
+- Puntaje por precisión y velocidad.
+- Registro de respuestas, tiempos de reacción e historial.
+- Mejores puntajes y estadísticas persistidas localmente.
+- Reinicio de partida e historial.
+- Estadísticas avanzadas con barras por modo.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Ejecutar
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Para web local:
 
-## Learn more
+```bash
+npx expo start --web
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Verificaciones
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run lint
+npm run typecheck
+```
 
-## Join the community
+También se verificó la exportación web en modo offline:
 
-Join our community of developers creating universal apps.
+```bash
+EXPO_OFFLINE=1 EXPO_NO_DEPENDENCY_VALIDATION=1 npx expo export --platform web --max-workers 1 --output-dir dist-verify
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Entrega
+
+- Descripción de funcionalidades y decisiones: `docs/funcionalidades-y-decisiones.md`
+- Capturas de pantalla: `docs/screenshots/`
+
+## Organización
+
+- `lib/mental-game.ts`: reglas del juego, operaciones, puntaje y estadísticas.
+- `hooks/use-round-controller.ts`: estado de la ronda, timers y acciones de respuesta.
+- `hooks/use-game-history.ts`: persistencia local con AsyncStorage.
+- `components/game/`: paneles de configuración, juego y resultados.
+- `components/stats/`: historial, mejores puntajes y estadísticas.
+- `components/common/`: botones, métricas, barras y títulos reutilizables.

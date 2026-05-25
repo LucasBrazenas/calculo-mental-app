@@ -6,8 +6,10 @@ node_modules/
 # Expo
 .expo/
 dist/
+dist-verify*/
 web-build/
 expo-env.d.ts
+docs/
 
 # Native
 .kotlin/
@@ -25,6 +27,7 @@ expo-env.d.ts
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+expo-*.log
 
 # macOS
 .DS_Store
