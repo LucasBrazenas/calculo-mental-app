@@ -15,6 +15,7 @@ const parseRecords = (rawRecords: string | null) => {
     const parsedRecords = JSON.parse(rawRecords) as RoundRecord[];
     return Array.isArray(parsedRecords) ? parsedRecords : [];
   } catch {
+    // Si el JSON local queda inválido, la app arranca sin historial en vez de romper.
     return [];
   }
 };
@@ -59,6 +60,7 @@ export function useGameHistory() {
       try {
         const rawRecords = await AsyncStorage.getItem(STORAGE_KEY);
         const latestRecords = parseRecords(rawRecords);
+        // Se vuelve a leer storage para no pisar una ronda guardada por otra pantalla.
         const baseRecords = latestRecords.length > 0 ? latestRecords : recordsRef.current;
         const nextRecords = [record, ...baseRecords].slice(0, MAX_RECORDS);
 

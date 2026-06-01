@@ -145,6 +145,7 @@ const createId = () =>
   `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 const createOperation = (difficulty: Difficulty): Operation => {
+  // Las restas se ordenan para evitar resultados negativos en las primeras dificultades.
   if (difficulty === 'easy') {
     const operator = Math.random() > 0.45 ? '+' : '-';
     const left = randomInt(1, 20);
@@ -197,6 +198,7 @@ const createOperation = (difficulty: Difficulty): Operation => {
   const operator = shuffle(['+', '-', 'x', '/'])[0];
 
   if (operator === '/') {
+    // Se arma la división desde el resultado para que siempre sea exacta.
     const divisor = randomInt(2, 12);
     const result = randomInt(2, 15);
     const dividend = divisor * result;
@@ -236,6 +238,7 @@ const createOperation = (difficulty: Difficulty): Operation => {
 const createWrongAnswer = (answer: number, used: Set<number>) => {
   let next = answer;
 
+  // Evita repetir la respuesta correcta o distractores ya usados.
   while (used.has(next)) {
     const offset = randomInt(1, Math.max(5, Math.min(18, Math.abs(answer) + 5)));
     next = answer + offset * (Math.random() > 0.5 ? 1 : -1);
@@ -335,6 +338,7 @@ export const computeRoundStats = (answers: RoundAnswer[]): RoundStats => {
   let currentStreak = 0;
   let bestStreak = 0;
 
+  // La racha se corta con cualquier error o timeout.
   answers.forEach((answer) => {
     if (answer.status === 'correct') {
       currentStreak += 1;

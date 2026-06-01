@@ -30,6 +30,7 @@ export function useRoundController() {
   const [currentTimeLimitMs, setCurrentTimeLimitMs] = useState(DIFFICULTIES.easy.baseTimeMs);
   const [lastRecord, setLastRecord] = useState<RoundRecord | null>(null);
 
+  // Los refs mantienen los valores actuales dentro de timers y callbacks diferidos.
   const phaseRef = useRef<RoundPhase>('setup');
   const configRef = useRef<GameConfig>(DEFAULT_CONFIG);
   const questionStartedAtRef = useRef(Date.now());
@@ -149,6 +150,7 @@ export function useRoundController() {
           ? currentTimeLimitMs
           : Math.max(0, Math.min(currentTimeLimitMs, now - questionStartedAtRef.current));
       const scoreDelta = getScoreDelta(status, responseTimeMs, currentTimeLimitMs);
+      // En verdadero/falso se guarda la igualdad completa para que el historial sea legible.
       const answerRecord: RoundAnswer = {
         id: current.id,
         expression:
@@ -186,6 +188,7 @@ export function useRoundController() {
       });
       emitFeedback(status);
 
+      // La pausa deja ver el feedback antes de avanzar o cerrar la ronda.
       advanceTimeoutRef.current = setTimeout(() => {
         if (failedTimeAttack || finishedByIteration) {
           finishRound(finishReason, nextAnswers, nextScore);
@@ -224,6 +227,7 @@ export function useRoundController() {
         setTotalLeftMs(nextTotalLeft);
       }
 
+      // Un solo camino resuelve el timeout para no duplicar registros de respuesta.
       if (nextQuestionTimeLeft <= 0 || (activeConfig.mode === 'timeAttack' && nextTotalLeft <= 0)) {
         settleAnswer('timeout', null);
       }
